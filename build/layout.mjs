@@ -188,7 +188,7 @@ export function sectionHead({ eyebrow, title, text, center = true }) {
 }
 
 export function breedCards() {
-  return `<div class="breed-grid">${breeds.map((b) => `
+  return `<div class="breed-grid${breeds.length % 3 ? " breed-grid--flow" : ""}">${breeds.map((b) => `
     <a class="breed-card reveal" href="/breeds/${b.slug}/">
       <div class="breed-card__img"><img src="${img(b.image, "sm")}" alt="${esc(b.name)} portrait" loading="lazy"></div>
       <p class="eyebrow">${b.tag}</p>

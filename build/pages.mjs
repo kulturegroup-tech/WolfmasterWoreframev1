@@ -56,7 +56,7 @@ ${split({
 
 <section class="section section--alt">
   <div class="wrap">
-    ${sectionHead({ eyebrow: "Our breeds", title: "Selected for nerve.<br>Trained for control.", text: "We work with three proven protection breeds, each matched to the home it is going to." })}
+    ${sectionHead({ eyebrow: "Our breeds", title: "Selected for nerve.<br>Trained for control.", text: "We work with five proven protection breeds, each matched to the home it is going to." })}
     ${breedCards()}
   </div>
 </section>

@@ -48,6 +48,8 @@ const ai = {
   dayPuppy: "hf_20261025_125607_e5d70fff-fc7b-4389-a7de-107ff8dbaf35",
   dayExec: "hf_20261025_125652_86f3730e-f585-436f-9a41-2b3396efe554",
   dayTraining: "hf_20261025_125653_15cf5887-0820-41fc-9d36-da2ead069f23",
+  dayRottweiler: "hf_20261130_135501_2a88c9c4-dc4b-46f8-a427-8a7dc7f63741",
+  dayDoberman: "hf_20261130_135503_0a8b15f5-15c8-4473-9269-429d4e9f2821",
 };
 const local = {
   buntyHeel: "/assets/img/bunty-heel.webp",
@@ -74,6 +76,8 @@ export const nav = [
       { label: "Belgian Malinois", href: "/breeds/belgian-malinois/" },
       { label: "German Shepherd", href: "/breeds/german-shepherd/" },
       { label: "Dutch Shepherd", href: "/breeds/dutch-shepherd/" },
+      { label: "Rottweiler", href: "/breeds/rottweiler/" },
+      { label: "Doberman", href: "/breeds/doberman/" },
     ],
   },
   {
@@ -140,6 +144,26 @@ export const breeds = [
     body: [
       "The Dutch Shepherd is the quiet professional of the shepherd breeds. It shares the Malinois's athleticism but tends to be a little more independent and very hard to rattle.",
       "Their coat and build handle Indian summers well, which makes them a strong choice for farmhouses and larger properties. We pair them with owners who enjoy training and want a dog that thinks for itself.",
+    ],
+  },
+  {
+    slug: "rottweiler", name: "Rottweiler", image: "dayRottweiler", tag: "Power & Composure",
+    short: "Strong, calm and confident. A Rottweiler's sheer presence makes it a natural guardian of home and family.",
+    origin: "Germany", weight: "38–60 kg", temperament: "Calm, self-assured, devoted to its family",
+    bestFor: "Family homes, farmhouses and estates, owners who want a powerful but settled guardian",
+    body: [
+      "The Rottweiler was bred to drive cattle and guard property, and it still carries that blend of strength, steadiness and loyalty. A well-bred Rottweiler is quiet and observant at home, affectionate with its own people and serious when something is wrong.",
+      "Its size and power mean training matters more, not less. We select Rottweilers for stable nerves and a social nature, then build obedience, impulse control and a clear off switch before any protection work.",
+    ],
+  },
+  {
+    slug: "doberman", name: "Doberman", image: "dayDoberman", tag: "Elegance & Alertness",
+    short: "Sleek, fast and highly intelligent. The Doberman is alert, athletic and closely bonded to its handler.",
+    origin: "Germany", weight: "32–45 kg", temperament: "Alert, intelligent, energetic and handler-focused",
+    bestFor: "Personal and family protection, active owners, homes that want a vigilant companion",
+    body: [
+      "The Doberman was developed in Germany as a personal protection dog, and it remains one of the most alert and responsive breeds there is. It is athletic, quick to learn and happiest close to its people.",
+      "That sensitivity and drive need clear, consistent training. We select Dobermans for confidence and sound temperament, then train them for control at home, calm behaviour in public and a reliable response on command.",
     ],
   },
 ];
