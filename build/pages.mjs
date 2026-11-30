@@ -1,7 +1,7 @@
 import { site, breeds, protectionTypes, areas, dogs, courses, gallery } from "./data.mjs";
 import {
   btn, arrow, img, esc, pageHero, glassPanel, split, sectionHead, breedCards, dogCard, dogFilters,
-  typeCards, credentials, cta, faqList, contactForm, courseCards, galleryGrid,
+  typeCards, credentials, cta, faqList, contactForm, courseCards, galleryGrid, testimonialGrid,
 } from "./layout.mjs";
 
 const phoneBtn = () => btn(site.phone, site.phoneHref);
@@ -31,8 +31,8 @@ const home = {
 
 ${glassPanel({
   image: "dayFamily", imageAlt: "A German Shepherd relaxing on the lawn while a family plays in the garden",
-  title: "Trained to trial standard",
-  text: "Our dogs are trained by a team that has competed in PSA protection sport since 2016, with PSA 1 and PSA 2 titled dogs, including Jade, the only Dutch Shepherd in Asia with a PSA 2 title. Every dog is then proofed for real-life scenarios and the places it will live and work.",
+  title: "Trained for real scenarios",
+  text: "Our dogs are trained by a team of professionals with more than two decades in competitive handling, obedience, protection and working-dog training. Every dog is then proofed for real-life scenarios and the places it will live and work.",
   buttons: btn("Our protection dogs", "/protection-dogs/") + btn("Our difference", "/our-difference/") + btn("Connect with us", "/contact/", { arrowIcon: true }),
   list: ["Working-line genetics", "Family-safe temperament", "Off-leash obedience & control", "Impulse control", "Appropriate protective response", "Handler training before handover"],
 })}
@@ -48,7 +48,7 @@ ${split({
   image: "buntyHeel", imageAlt: "Rajender Chauhan working a Belgian Malinois in heel",
   title: "Protection dogs for families, homes &amp; principals",
   paras: [
-    "Wolfmaster K9 is a team of trainers, decoys and handlers led by Rajender “Wolfmaster Bunty” Chauhan: professional dog trainer, champion dog handler, PSA coach and working-dog specialist, with more than two decades in dog training, competitive handling, canine sport and personal protection.",
+    "Wolfmaster K9 is a team of trainers, decoys and handlers led by Rajender “Wolfmaster Bunty” Chauhan: professional dog trainer, champion dog handler and working-dog specialist, with more than two decades in dog training, competitive handling, canine sport and personal protection.",
     "We train protection dogs for stability, obedience, impulse control and appropriate protective responses, not indiscriminate aggression. The result is a dog that settles into your home, behaves well in public and protects your family when it matters.",
   ],
   buttons: btn("Explore available dogs", "/available-dogs/", { variant: "primary", arrowIcon: true }) + phoneBtn(),
@@ -83,16 +83,24 @@ ${split({
   eyebrow: "After handover",
   title: "Support for the life of your dog",
   paras: [
-    "A protection dog is a long relationship, not a one-time purchase. After your dog comes home, the Wolfmaster team stays with you: follow-up sessions, refresher training, behaviour advice and a direct line to the trainers who know your dog.",
+    "A protection dog is a long relationship, not a one-time purchase. After your dog comes home, the Wolfmaster K9 team stays with you: follow-up sessions, refresher training, behaviour advice and a direct line to the trainers who know your dog.",
   ],
   buttons: btn("How it works", "/how-it-works/") + btn("Home integration", "/process/"),
 })}
 
 <section class="section section--alt">
   <div class="wrap">
-    ${sectionHead({ eyebrow: "Wolfmaster Academy", title: "Courses", text: "Learn from the team that trains Wolfmaster dogs. New courses for owners, trainers and decoys are launching soon." })}
+    ${sectionHead({ eyebrow: "Wolfmaster K9 Academy", title: "Courses", text: "Learn from the team that trains Wolfmaster K9 dogs. New courses for owners, trainers and decoys are launching soon." })}
     ${courseCards(courses.slice(0, 3))}
     <p class="center">${btn("View all courses", "/courses/", { arrowIcon: true })}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    ${sectionHead({ eyebrow: "Testimonials", title: "In our clients' words", text: "Video stories from families, owners and students who have worked with Wolfmaster K9." })}
+    ${testimonialGrid()}
+    <p class="center">${btn("All testimonials", "/testimonials/", { arrowIcon: true })}</p>
   </div>
 </section>
 
@@ -121,7 +129,7 @@ const availableDogs = {
   title: "Available Protection Dogs",
   description: "Trained protection dogs and dogs in development from Wolfmaster K9, Delhi NCR.",
   body: `
-${pageHero({ eyebrow: "Available dogs", title: "Available protection dogs", lead: "Every dog listed has been bred or selected by our team and trained to the Wolfmaster standard. Prices are shared on request after a consultation.", image: "dayField" })}
+${pageHero({ eyebrow: "Available dogs", title: "Available protection dogs", lead: "Every dog listed has been bred or selected by our team and trained to the Wolfmaster K9 standard. Prices are shared on request after a consultation.", image: "dayField" })}
 <section class="section">
   <div class="wrap">
     <p class="notice">These are sample listings to show the layout. Real dogs, with photos and details, replace them before launch.</p>
@@ -170,7 +178,7 @@ ${pageHero({ eyebrow: b.tag, title: `${b.name} protection dogs`, lead: b.short, 
 const protectionIndex = {
   path: "/protection-dogs/",
   title: "Protection Dogs",
-  description: "Personal, family, executive, estate, guard, security and detection dogs trained by Wolfmaster K9.",
+  description: "Personal, family, executive and farmhouse protection dogs trained by Wolfmaster K9.",
   body: `
 ${pageHero({ eyebrow: "Protection dogs", title: "Protection dogs for real life", lead: "Trained dogs for personal protection, property security and specialised working roles, matched to each dog's suitability and training. Choose the situation closest to yours, or talk to us and we will help you decide.", image: "action" })}
 <section class="section"><div class="wrap">${typeCards()}</div></section>
@@ -211,13 +219,13 @@ const difference = {
   title: "Our Difference",
   description: "What sets Wolfmaster K9 protection dogs apart: trial-standard training, family-first temperament and ongoing support.",
   body: `
-${pageHero({ eyebrow: "Our difference", title: "The Wolfmaster standard", lead: "What separates a trained protection dog from a dog that has simply been taught to bite.", image: "dayEstate" })}
+${pageHero({ eyebrow: "Our difference", title: "The Wolfmaster K9 standard", lead: "What separates a trained protection dog from a dog that has simply been taught to bite.", image: "dayEstate" })}
 <section class="section">
   <div class="wrap">
     <div class="pillars">
       ${[
         ["Temperament first", "We select for stable nerves and a social nature before anything else. A dog that is anxious or reactive can never be a safe family protection dog."],
-        ["Coached by competitors", "Our team has competed in PSA since 2016 and develops its own trial decoys. Our dogs train with people who understand timing, movement and safety, and know how to test a dog properly."],
+        ["Coached by professionals", "Our team develops its own trainers, handlers and decoys. Our dogs train with people who understand timing, movement and safety, and know how to test a dog properly."],
         ["Control before protection", "Stability, obedience and impulse control come first. We build appropriate protective responses, never indiscriminate aggression."],
         ["Proofed in real places", "Markets, parking lots, apartment lifts, farmhouses and busy homes. We train where your dog will live, not only on our field."],
         ["You train too", "Handover is not a delivery. You learn to handle your dog with our trainers until it responds to you as well as it does to us."],
@@ -226,28 +234,27 @@ ${pageHero({ eyebrow: "Our difference", title: "The Wolfmaster standard", lead: 
     </div>
   </div>
 </section>
-${split({ image: "buntyPsa", imageAlt: "Rajender with his Malinois and trophies at the Memorial PSA Trial 2025", title: "Proven on the trial field", paras: ["Since 2016 Rajender has prepared more than nine dogs for the PSA PDC and developed three dogs for PSA 1: two have earned full PSA 1 titles and the third has its first leg. His Dutch Shepherd Jade holds a PSA 2 title and is progressing toward PSA 3.", "In December 2025 Rajender and his Malinois took home a medal and three trophies at the Memorial PSA Trial in Hyderabad. The same standard goes into every dog we place."], buttons: btn("Board & train programs", "/board-and-train/", { arrowIcon: true }) })}
+${split({ image: "buntyPsa", imageAlt: "Rajender with his Malinois and trophies at a 2025 trial", title: "Proven in competition", paras: ["Two decades in the show ring, on the obedience field and in protection sport. The same standard goes into every dog we place."], buttons: btn("Board & train programs", "/board-and-train/", { arrowIcon: true }) })}
 `,
 };
 
 const team = {
   path: "/team/",
   title: "The Team",
-  description: "Meet the Wolfmaster K9 team, led by Rajender ‘Wolfmaster Bunty’ Chauhan: professional dog trainer, champion dog handler, PSA coach and working-dog specialist.",
+  description: "Meet the Wolfmaster K9 team, led by Rajender ‘Wolfmaster Bunty’ Chauhan: professional dog trainer, champion dog handler and working-dog specialist.",
   body: `
 ${pageHero({ eyebrow: "The team", title: "The people behind every dog", lead: "Wolfmaster K9 is a team of trainers, decoys and handlers who work with every dog from its first weeks to the day it goes home, and long after.", image: "dayHeel" })}
 <section class="section">
   <div class="wrap split">
     <figure class="split__media split__media--tall reveal"><img src="${img("buntyHeel")}" alt="Rajender Chauhan working a Malinois in heel" loading="lazy"></figure>
     <div class="split__body reveal">
-      <p class="eyebrow">Professional dog trainer · Champion dog handler · PSA coach · Working-dog specialist</p>
+      <p class="eyebrow">Professional dog trainer · Champion dog handler · Working-dog specialist</p>
       <h2 class="h2">Rajender “Wolfmaster Bunty” Chauhan</h2>
-      <p class="muted">Rajender began his professional career in dog training in 2002. Over more than two decades he has built expertise across Kennel Club of India (KCI) obedience, competitive show handling, Protection Sports Association (PSA), personal protection dogs, working-dog development, scent detection and operational dog training.</p>
+      <p class="muted">Rajender began his professional career in dog training in 2002. Over more than two decades he has built expertise across Kennel Club of India (KCI) obedience, competitive show handling, protection sport, personal protection dogs, working-dog development, scent detection and operational dog training.</p>
       <p class="muted">His work is built on understanding each dog, recognising its potential and developing a strong partnership between dog and handler.</p>
       <dl class="facts">
         <div><dt>Training since</dt><dd>2002</dd></div>
-        <div><dt>PSA since</dt><dd>2016</dd></div>
-        <div><dt>Disciplines</dt><dd>KCI obedience, show handling, PSA, PPD, detection</dd></div>
+        <div><dt>Disciplines</dt><dd>KCI obedience, show handling, protection, detection</dd></div>
         <div><dt>Based in</dt><dd>${site.base}</dd></div>
       </dl>
     </div>
@@ -255,17 +262,16 @@ ${pageHero({ eyebrow: "The team", title: "The people behind every dog", lead: "W
 </section>
 <section class="section section--alt">
   <div class="wrap">
-    ${sectionHead({ title: "Two decades across every discipline", text: "From the show ring to the trial field and operational work." })}
+    ${sectionHead({ title: "Two decades across every discipline", text: "From the show ring and the obedience field to protection and operational work." })}
     <div class="pillars">
       ${[
         ["Competitive handling", "Rajender has handled and developed numerous champion dogs in India and won multiple Best Handler awards, known for professional presentation, ring discipline and technical understanding. He has mentored many handlers who are now successful in India's dog-show community."],
         ["KCI obedience", "He has trained German Shepherds and Labradors for KCI obedience. His red-nose American Staffordshire Terrier competed at Master Class level and, according to Rajender, earned more than 300 trophies across obedience and breed shows. He continues to coach handlers in obedience and show handling."],
-        ["PSA since 2016", "Rajender has prepared more than nine dogs for PDC and developed three dogs for PSA 1: two have earned full PSA 1 titles and the third has its first leg. He coaches obedience, engagement, control, environmental confidence and the technical demands of PSA."],
-        ["Jade · PSA 2", "His female Dutch Shepherd, Jade, has achieved a PSA 2 title and is progressing toward PSA 3. In Rajender's description, she is the only Dutch Shepherd in Asia to have achieved a PSA 2 title."],
+        ["Protection sport", "Since 2016 Rajender has competed in and coached protection sport, with titled dogs including his Dutch Shepherd, Jade."],
         ["Trainers, handlers &amp; decoys", "Rajender develops trainers, handlers and trial decoys. His coaching covers training mechanics, handling skills, decoy development, timing, movement and safety. One of his student decoys has been recognised as one of Asia's youngest."],
         ["Working &amp; operational dogs", "He has worked with companies, government-sector organisations and military personnel on patrol dog training, scent-work and detection, explosive-detection dog training, protection-work development, handler education and environmental conditioning."],
         ["Personal protection dogs", "His approach to protection dogs focuses on stability, obedience, impulse control and appropriate protective responses rather than indiscriminate aggression. Trained dogs are offered for personal protection, property security and specialised working roles, according to each dog's suitability and training."],
-        ["Training professionals", "Rajender trains professionals across India in PSA, obedience, personal protection and working dogs, teaching them to understand behaviour, evaluate performance and make sound training decisions."],
+        ["Training professionals", "Rajender trains professionals across India in obedience, protection, personal protection dogs and working dogs, teaching them to understand behaviour, evaluate performance and make sound training decisions."],
       ].map(([h, p], i) => `<div class="pillar reveal"><span class="pillar__n">${String(i + 1).padStart(2, "0")}</span><h3 class="h3">${h}</h3><p class="muted">${p}</p></div>`).join("")}
     </div>
   </div>
@@ -273,7 +279,7 @@ ${pageHero({ eyebrow: "The team", title: "The people behind every dog", lead: "W
 ${cta({ title: "Build better dogs. Develop better handlers. Train better trainers.", text: "Raise the standard of the canine industry. That is the mission behind every dog, handler and trainer Wolfmaster K9 works with.", buttons: btn("Connect with us", "/contact/", { variant: "primary", arrowIcon: true }) + btn("Courses", "/courses/") })}
 <section class="section section--alt">
   <div class="wrap">
-    ${sectionHead({ title: "The Wolfmaster team", text: "Team profiles are being added. Each role below is part of every dog's journey." })}
+    ${sectionHead({ title: "The Wolfmaster K9 team", text: "Team profiles are being added. Each role below is part of every dog's journey." })}
     <div class="team-grid">
       ${[["Trainers", "Foundation, obedience and protection training, every day."], ["Decoys", "Trained decoys who test and build each dog's confidence and control."], ["Kennel &amp; care", "Feeding, exercise, health checks and the daily routine that keeps dogs well."], ["Client support", "Your first call, your consultation and every follow-up after handover."]]
         .map(([h, p]) => `<div class="team-card reveal"><div class="team-card__ph" aria-hidden="true"></div><h3 class="h3">${h}</h3><p class="muted">${p}</p></div>`).join("")}
@@ -312,7 +318,7 @@ const story = {
   title: "Our Story",
   description: "The story of Wolfmaster K9, from Rajender Chauhan's first working dogs in 2002 to a team training protection dogs across Delhi NCR.",
   body: `
-${pageHero({ eyebrow: "Our story", title: "Two decades of working dogs", lead: "From the show ring and the obedience field to PSA and working dogs: more than two decades of professional dog training.", image: "dawn" })}
+${pageHero({ eyebrow: "Our story", title: "Two decades of working dogs", lead: "From the show ring and the obedience field to protection and working dogs: more than two decades of professional dog training.", image: "dawn" })}
 <section class="section">
   <div class="wrap narrow">
     <ol class="timeline">
@@ -320,10 +326,8 @@ ${pageHero({ eyebrow: "Our story", title: "Two decades of working dogs", lead: "
         ["2002", "The beginning", "Rajender Chauhan begins his professional career in dog training."],
         ["The show ring", "Champion dogs and Best Handler awards", "Rajender handles and develops numerous champion dogs in India, wins multiple Best Handler awards and mentors handlers who go on to succeed in India's dog-show community."],
         ["KCI obedience", "German Shepherds, Labradors and a 300-trophy AmStaff", "Rajender trains dogs for Kennel Club of India obedience. His red-nose American Staffordshire Terrier competes at Master Class level and, by Rajender's count, wins more than 300 trophies across obedience and breed shows."],
-        ["2016", "Into PSA", "Rajender enters Protection Sports Association sport. He goes on to prepare more than nine dogs for PDC and develop three for PSA 1: two earn full titles and the third has its first leg."],
-        ["PSA 2", "Jade", "Rajender's Dutch Shepherd, Jade, earns a PSA 2 title, the only Dutch Shepherd in Asia to do so, and progresses toward PSA 3."],
-        ["Dec 2024", "Decoy certification camp", "Wolfmaster K9 hosts a PSA decoy certification camp in New Delhi, instructed by Jeff Riccio."],
-        ["Dec 2025", "Memorial PSA Trial, Hyderabad", "Rajender and his Malinois take home a medal and three trophies."],
+        ["2016", "Protection sport", "Rajender begins competing in and coaching protection sport, and goes on to title dogs including his Dutch Shepherd, Jade."],
+        ["Dec 2024", "Decoy camp", "Wolfmaster K9 hosts a decoy certification camp in New Delhi."],
       ].map(([y, h, p]) => `<li class="reveal"><span class="timeline__y">${y}</span><div><h3 class="h3">${h}</h3><p class="muted">${p}</p></div></li>`).join("")}
     </ol>
   </div>
@@ -361,7 +365,7 @@ const training = {
   title: "Training Programs",
   description: "Obedience, behaviour, protection, sport coaching, show handling and working-dog training from Wolfmaster K9.",
   body: `
-${pageHero({ eyebrow: "Training programs", title: "Train your own dog with Wolfmaster", lead: "The same trainers who prepare our protection dogs work with your dog, at our facility or at your home.", image: "dayTraining" })}
+${pageHero({ eyebrow: "Training programs", title: "Train your own dog with Wolfmaster K9", lead: "The same trainers who prepare our protection dogs work with your dog, at our facility or at your home.", image: "dayTraining" })}
 <section class="section">
   <div class="wrap">
     <div class="program-grid">
@@ -369,12 +373,12 @@ ${pageHero({ eyebrow: "Training programs", title: "Train your own dog with Wolfm
         ["Obedience &amp; off-leash", "Reliable obedience from foundations to off-leash control around traffic, crowds and other dogs.", "dayTraining"],
         ["Behaviour", "Aggression, fear, reactivity and anxiety, assessed and addressed by experienced trainers.", "dayMalinois"],
         ["Protection training", "For suitable dogs, structured protection work built on control and a clear off switch.", "action"],
-        ["Puppy foundation", "Confidence, socialisation and engagement in the months that shape a working dog.", "dayPuppy"],
-        ["Board &amp; train", "Residential training at our facility with daily sessions and a full handler handover.", "dayEstate"],
+        ["Puppy raising and foundation", "Raising, confidence, socialisation and engagement in the months that shape a working dog.", "dayPuppy"],
         ["Handler coaching", "One-to-one sessions that teach you to read and lead your dog.", "dayHeel"],
-        ["Sport &amp; competition coaching", "PSA and KCI obedience preparation: obedience, engagement, control, environmental confidence and the technical demands of trials.", "psa"],
-        ["Show handling", "Competitive show handling coached by a champion handler with multiple Best Handler awards.", "dayGsd"],
-        ["Working &amp; detection dogs", "Patrol, scent-work and detection training for companies, government-sector organisations and security teams.", "leash"],
+        ["Dog sport and competition coaching", "Preparation for dog-sport trials and KCI obedience: obedience, engagement, control, environmental confidence and the technical demands of competition.", "psa"],
+        ["Show training and handling", "Show training and competitive handling, coached by a champion handler with multiple Best Handler awards.", "dayGsd"],
+        ["Patrolling dogs", "Patrol dog training and handler education for companies, government-sector organisations and security teams.", "leash"],
+        ["Detection and tracking dogs", "Scent-work, detection and tracking training, including explosive-detection work, with handlers trained alongside the dog.", "dayDutch"],
       ].map(([h, p, im]) => `<article class="program reveal"><div class="program__img"><img src="${img(im, "sm")}" alt="" loading="lazy"></div><h3 class="h3">${h}</h3><p class="muted">${p}</p></article>`).join("")}
     </div>
   </div>
@@ -406,7 +410,7 @@ const guides = [
       ["It is mostly time", ["A finished protection dog represents many months of daily training by experienced trainers and decoys, on top of the cost of raising a healthy working-line dog."]],
       ["What drives the cost", ["Genetics and health screening. The age and level of training. Specialised work such as executive or estate protection. Handler training and home integration. The support you receive after handover."]],
       ["What to ask any seller", ["Can I see the dog work with and without its trainer? Can I meet it around children and strangers? What happens if there is a problem after handover? How much handler training is included?"]],
-      ["Our approach", ["We share prices after a consultation, once we understand what you need. Every Wolfmaster placement includes handler training, home integration and ongoing support."]],
+      ["Our approach", ["We share prices after a consultation, once we understand what you need. Every Wolfmaster K9 placement includes handler training, home integration and ongoing support."]],
     ],
   },
 ];
@@ -448,8 +452,8 @@ ${faqList([
   ["Will the dog listen to me, or only to the trainer?", ["Handover includes handler training until the dog responds to you reliably. We keep supporting you afterwards."]],
   ["Can you train the dog I already have?", ["Often, yes. We assess your dog's temperament and health first, then recommend obedience, behaviour or protection training as suitable."]],
   ["How much does a protection dog cost?", ["It depends on the dog, its level of training and the work you need. We share prices after a consultation. Our guide explains what goes into the cost."]],
-  ["Who trains the dogs?", ["The Wolfmaster K9 team, led by Rajender “Wolfmaster Bunty” Chauhan, who has trained dogs professionally since 2002 and competed in PSA since 2016."]],
-  ["Are protection dogs aggressive?", ["Not ours. We train for stability, obedience, impulse control and appropriate protective responses, not indiscriminate aggression. A Wolfmaster dog is calm and social until it is needed."]],
+  ["Who trains the dogs?", ["The Wolfmaster K9 team, led by Rajender “Wolfmaster Bunty” Chauhan, who has trained dogs professionally since 2002."]],
+  ["Are protection dogs aggressive?", ["Not ours. We train for stability, obedience, impulse control and appropriate protective responses, not indiscriminate aggression. A Wolfmaster K9 dog is calm and social until it is needed."]],
   ["Do you work with companies and organisations?", ["Yes. Rajender has worked with companies, government-sector organisations and military personnel on patrol, scent-work, detection and explosive-detection dogs, and on handler education."]],
   ["Where are you based?", [`We are based in ${site.base} and work with clients across the NCR, and further across India on request.`]],
   ["What happens after the dog comes home?", ["Home integration sessions, scheduled check-ins and ongoing support from the team."]],
@@ -462,7 +466,7 @@ ${cta({ title: "Still have a question?", buttons: btn("Connect with us", "/conta
 const contact = {
   path: "/contact/",
   title: "Contact",
-  description: "Contact Wolfmaster K9 about protection dogs, training and PSA sport. Based in Faridabad, Delhi NCR.",
+  description: "Contact Wolfmaster K9 about protection dogs, training and dog sport. Based in Faridabad, Delhi NCR.",
   body: `
 ${pageHero({ eyebrow: "Connect with us", title: "Speak with Wolfmaster K9", lead: "Call, WhatsApp or send the form and a member of the team will get back to you.", image: "dayFamily", buttons: btn("WhatsApp us", `https://wa.me/${site.whatsapp}`, { variant: "primary", arrowIcon: true, ext: true }) + phoneBtn() })}
 ${contactForm("Send an enquiry")}
@@ -492,7 +496,7 @@ const boardTrain = {
   title: "Board & Train Programs",
   description: "Residential board and train programs at Wolfmaster K9: obedience, behaviour, protection and puppy programs with daily training and a full handler handover.",
   body: `
-${pageHero({ eyebrow: "Board & train", title: "Board &amp; train programs", lead: "Your dog lives and trains with the Wolfmaster team, with structured sessions every day. When it comes home, you learn to handle it with the same results.", image: "dayEstate", buttons: btn("Book an assessment", "/contact/?course=Board%20%26%20Train%20Programs", { variant: "primary", arrowIcon: true }) + phoneBtn() })}
+${pageHero({ eyebrow: "Board & train", title: "Board &amp; train programs", lead: "Your dog lives and trains with the Wolfmaster K9 team, with structured sessions every day. When it comes home, you learn to handle it with the same results.", image: "dayEstate", buttons: btn("Book an assessment", "/contact/?course=Board%20%26%20Train%20Programs", { variant: "primary", arrowIcon: true }) + phoneBtn() })}
 <section class="section">
   <div class="wrap">
     ${sectionHead({ title: "Choose a program", text: "Every program starts with an assessment. We recommend the program and its length once we have met your dog." })}
@@ -547,7 +551,7 @@ const coursesPage = {
   title: "Courses",
   description: "Courses from Wolfmaster K9: professional dog trainer, decoy camp, sport coaching, show handling, protection dog handler, puppy foundation, behaviour and obedience.",
   body: `
-${pageHero({ eyebrow: "Wolfmaster Academy", title: "Courses", lead: "The methods behind every Wolfmaster dog, taught by the team that uses them. Courses are launching soon. Register your interest and we will contact you first with dates and details.", image: "dayTraining", buttons: btn("Register interest", "/contact/", { variant: "primary", arrowIcon: true }) + btn(site.phone, site.phoneHref) })}
+${pageHero({ eyebrow: "Wolfmaster K9 Academy", title: "Courses", lead: "The methods behind every Wolfmaster K9 dog, taught by the team that uses them. Courses are launching soon. Register your interest and we will contact you first with dates and details.", image: "dayTraining", buttons: btn("Register interest", "/contact/", { variant: "primary", arrowIcon: true }) + btn(site.phone, site.phoneHref) })}
 <section class="section">
   <div class="wrap">
     ${courseCards(courses, { full: true })}
@@ -561,7 +565,7 @@ ${contactForm("Register your interest")}
 const galleryPage = {
   path: "/gallery/",
   title: "Gallery",
-  description: "Photos from Wolfmaster K9 training days, PSA trials and the dogs we work with.",
+  description: "Photos from Wolfmaster K9 training days, trials and the dogs we work with.",
   body: `
 ${pageHero({ eyebrow: "Gallery", title: "From the field", lead: "Training days, trials and the dogs we work with. Tap any photo to view it full size.", image: "heroSprint" })}
 <section class="section">
@@ -573,8 +577,23 @@ ${cta({ title: "Follow us for more", text: "New training clips and photos every 
 `,
 };
 
+const testimonialsPage = {
+  path: "/testimonials/",
+  title: "Testimonials",
+  description: "Video testimonials from Wolfmaster K9 clients: protection dog owners, board and train clients and course students.",
+  body: `
+${pageHero({ eyebrow: "Testimonials", title: "In our clients' words", lead: "Families, owners and students on what it is like to work with Wolfmaster K9.", image: "dayFamily" })}
+<section class="section">
+  <div class="wrap">
+    ${testimonialGrid()}
+  </div>
+</section>
+${cta({ title: "Start your own story", text: "Every placement and program begins with a conversation.", buttons: btn("Connect with us", "/contact/", { variant: "primary", arrowIcon: true }) + phoneBtn() })}
+`,
+};
+
 export const pages = [
   home, availableDogs, ...breedPages, protectionIndex, ...protectionPages,
   difference, team, processPage, story, howItWorks,
-  coursesPage, galleryPage, training, boardTrain, guidesIndex, ...guidePages, faq, contact, ...areaPages,
+  coursesPage, galleryPage, testimonialsPage, training, boardTrain, guidesIndex, ...guidePages, faq, contact, ...areaPages,
 ];

@@ -84,8 +84,6 @@ export const nav = [
       { label: "Family Protection", href: "/protection-dogs/family/" },
       { label: "Executive Protection", href: "/protection-dogs/executive/" },
       { label: "Farmhouse & Estate", href: "/protection-dogs/farmhouse-estate/" },
-      { label: "Guard Dogs", href: "/protection-dogs/guard-dogs/" },
-      { label: "Security Dogs", href: "/protection-dogs/security-dogs/" },
     ],
   },
   {
@@ -102,13 +100,14 @@ export const nav = [
     label: "Client Service",
     items: [
       { label: "Training Programs", href: "/training/" },
-      { label: "Board & Train Programs", href: "/board-and-train/" },
       { label: "Gallery", href: "/gallery/" },
+      { label: "Testimonials", href: "/testimonials/" },
       { label: "Guides", href: "/guides/" },
       { label: "FAQ", href: "/faq/" },
       { label: "Contact", href: "/contact/" },
     ],
   },
+  { label: "Board & Train", href: "/board-and-train/", hot: true },
 ];
 
 export const breeds = [
@@ -116,7 +115,7 @@ export const breeds = [
     slug: "belgian-malinois", name: "Belgian Malinois", image: "dayMalinois", tag: "Speed & Drive",
     short: "Fast, athletic and intensely focused. The Malinois is the working-dog world's first choice for protection.",
     origin: "Belgium", weight: "25–30 kg", temperament: "High drive, quick to learn, deeply handler-focused",
-    bestFor: "Personal and executive protection, active families, PSA sport",
+    bestFor: "Personal and executive protection, active families, dog sport",
     body: [
       "The Malinois was bred to work, and it shows. It is light on its feet, quick to read a situation and happiest with a job to do. In the right hands it is the most responsive protection dog there is.",
       "That drive needs structure. Our Malinois are raised around family routines and trained until their behaviour is calm at home and decisive on command. We place them with owners who can give them daily work and clear leadership, and we teach those owners how.",
@@ -141,7 +140,6 @@ export const breeds = [
     body: [
       "The Dutch Shepherd is the quiet professional of the shepherd breeds. It shares the Malinois's athleticism but tends to be a little more independent and very hard to rattle.",
       "Their coat and build handle Indian summers well, which makes them a strong choice for farmhouses and larger properties. We pair them with owners who enjoy training and want a dog that thinks for itself.",
-      "Rajender's own Dutch Shepherd, Jade, holds a PSA 2 title and is working toward PSA 3. She is the only Dutch Shepherd in Asia to have achieved PSA 2.",
     ],
   },
 ];
@@ -183,27 +181,9 @@ export const protectionTypes = [
       "We match breed, coat and temperament to your property and climate, then train for the specific layout and routines of your farmhouse or estate.",
     ],
   },
-  {
-    slug: "guard-dogs", name: "Guard Dogs", image: "leash",
-    short: "Territorial dogs for sites and premises where deterrence is the main job.",
-    points: ["Strong territorial instinct", "Alerting and deterrence", "Suited to sites, godowns and compounds", "Handler and caretaker training"],
-    body: [
-      "A guard dog protects a place more than a person. It watches a boundary, alerts to anyone who approaches and deters intruders by presence and voice.",
-      "Guard dogs suit warehouses, construction sites and compounds. We help you decide whether a guard dog or a personal protection dog is right for your situation, because they are trained very differently.",
-    ],
-  },
-  {
-    slug: "security-dogs", name: "Security & Detection Dogs", image: "psa",
-    short: "Patrol, scent-work and detection dogs for companies, government-sector organisations and security teams.",
-    points: ["Patrol dog training and development", "Scent-work and detection training", "Explosive-detection dog training", "Handler education and practical dog management", "Environmental conditioning for working roles"],
-    body: [
-      "Rajender has worked with companies, government-sector organisations and military personnel on working-dog training and handler development, including patrol, scent-work and explosive-detection dogs.",
-      "Every working dog is trained for control, reliability, confidence and the performance its role demands. We train the handlers alongside the dogs, so the standard holds on every shift.",
-    ],
-  },
 ];
 
-// Cities: Wolfmaster is based in Faridabad. Confirm wider service areas before adding more.
+// Cities: Wolfmaster K9 is based in Faridabad. Confirm wider service areas before adding more.
 export const areas = [
   { slug: "delhi", name: "Delhi" },
   { slug: "gurugram", name: "Gurugram" },
@@ -225,6 +205,21 @@ export const dogs = [
 // Courses Wolfmaster K9 plans to offer. No dates or fees until the team confirms them.
 export const courses = [
   {
+    slug: "basic-obedience", name: "Basic Obedience for Pet Owners", image: "dayTraining", level: "Beginner", format: "Group classes",
+    short: "Practical group classes that give everyday owners a calm, reliable, well-mannered dog.",
+    topics: ["Walking nicely on lead", "Sit, down, stay and recall", "Calm greetings and visitors", "Building good habits at home"],
+  },
+  {
+    slug: "puppy-foundation", name: "Puppy Raising & Foundation Course", image: "dayPuppy", level: "Beginner", format: "Weekly sessions",
+    short: "The first months shape a working dog. Owners learn socialisation, engagement and early obedience the Wolfmaster K9 way.",
+    topics: ["Socialisation and confidence building", "Engagement, play and focus", "House manners and routines", "Early obedience foundations"],
+  },
+  {
+    slug: "canine-behaviour", name: "Canine Behaviour Workshop", image: "dayMalinois", level: "Open to all", format: "Workshop",
+    short: "Understand why dogs do what they do, and how to approach fear, reactivity and aggression safely.",
+    topics: ["Stress signals and body language", "Fear, reactivity and aggression", "Management versus training", "When to call a professional"],
+  },
+  {
     slug: "professional-dog-trainer", name: "Professional Dog Trainer Course", image: "dayTraining", level: "Career", format: "Classroom + field",
     short: "For people who want to train dogs professionally: training mechanics, reading behaviour, evaluating performance and making sound training decisions.",
     topics: ["Training mechanics and timing", "Understanding and reading dog behaviour", "Evaluating performance", "Obedience, engagement and control"],
@@ -235,12 +230,12 @@ export const courses = [
     topics: ["Decoy timing and movement", "Safety for decoy and dog", "Reading drive, stress and confidence", "Working responsibly with sport dogs"],
   },
   {
-    slug: "sport-coaching", name: "Sport & Competition Coaching", image: "heroBite", level: "Competitors", format: "Field",
+    slug: "sport-coaching", name: "Dog Sport & Competition Coaching", image: "heroBite", level: "Competitors", format: "Field",
     short: "Coaching for handlers preparing dogs for protection-sport trials and KCI obedience competitions.",
     topics: ["Obedience and engagement", "Control and environmental confidence", "Technical demands of protection-sport trials", "KCI obedience exercises"],
   },
   {
-    slug: "show-handling", name: "Show Handling Course", image: "dayGsd", level: "Handlers", format: "Ring practice",
+    slug: "show-handling", name: "Show Training & Handling Course", image: "dayGsd", level: "Handlers", format: "Ring practice",
     short: "Learn competitive show handling from a champion handler: presentation, ring discipline and the technical understanding the ring demands.",
     topics: ["Professional presentation", "Ring discipline", "Gaiting and stacking", "Preparing a dog for breed shows"],
   },
@@ -249,26 +244,19 @@ export const courses = [
     short: "For owners of protection dogs who want complete, confident handling at home and in public.",
     topics: ["Control, commands and the off switch", "Impulse control and appropriate responses", "Handling in traffic, crowds and vehicles", "Maintenance training at home"],
   },
-  {
-    slug: "puppy-foundation", name: "Puppy Foundation Course", image: "dayPuppy", level: "Beginner", format: "Weekly sessions",
-    short: "The first months shape a working dog. Owners learn socialisation, engagement and early obedience the Wolfmaster way.",
-    topics: ["Socialisation and confidence building", "Engagement, play and focus", "House manners and routines", "Early obedience foundations"],
-  },
-  {
-    slug: "canine-behaviour", name: "Canine Behaviour Workshop", image: "dayMalinois", level: "Open to all", format: "Workshop",
-    short: "Understand why dogs do what they do, and how to approach fear, reactivity and aggression safely.",
-    topics: ["Stress signals and body language", "Fear, reactivity and aggression", "Management versus training", "When to call a professional"],
-  },
-  {
-    slug: "basic-obedience", name: "Basic Obedience for Pet Owners", image: "dayTraining", level: "Beginner", format: "Group classes",
-    short: "Practical group classes that give everyday owners a calm, reliable, well-mannered dog.",
-    topics: ["Walking nicely on lead", "Sit, down, stay and recall", "Calm greetings and visitors", "Building good habits at home"],
-  },
 ];
 
-// Gallery: real Wolfmaster photographs first, then stand-in imagery to be replaced by real shoots.
+// Testimonial videos. Add each client video here: youtube (video id) or src (an mp4 in
+// public/assets/video/), plus a poster image key. Entries without a video show as "coming soon".
+export const testimonials = [
+  { name: "Family protection client", caption: "Living with a Wolfmaster K9 family protection dog", poster: "dayFamily" },
+  { name: "Board & train client", caption: "Before and after a board &amp; train program", poster: "dayHeel" },
+  { name: "Course student", caption: "Learning to train and handle with Wolfmaster K9", poster: "dayTraining" },
+];
+
+// Gallery: real Wolfmaster K9 photographs first, then stand-in imagery to be replaced by real shoots.
 export const gallery = [
-  { image: "buntyPsa", caption: "Memorial PSA Trial 2025, Hyderabad", real: true, wide: false },
+  { image: "buntyPsa", caption: "Memorial Trial 2025, Hyderabad", real: true, wide: false },
   { image: "buntyHeel", caption: "Heel work on the training field", real: true, wide: false },
   { image: "heroBite", caption: "Bite work", wide: true },
   { image: "dayHeel", caption: "Morning heel walk" },
@@ -279,7 +267,7 @@ export const gallery = [
   { image: "dayTraining", caption: "Down-stay" },
   { image: "dayEstate", caption: "Farmhouse placement", wide: true },
   { image: "dayGsd", caption: "German Shepherd" },
-  { image: "psa", caption: "PSA trial field" },
+  { image: "psa", caption: "Trial field" },
   { image: "dayPuppy", caption: "Foundation puppy" },
   { image: "dayExec", caption: "Executive protection" },
   { image: "dayDutch", caption: "Dutch Shepherd" },

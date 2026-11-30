@@ -1,4 +1,4 @@
-import { site, nav, img, breeds, protectionTypes, dogs, courses, gallery } from "./data.mjs";
+import { site, nav, img, breeds, protectionTypes, dogs, courses, gallery, testimonials } from "./data.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const arrow = `<svg class="ico-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
@@ -17,6 +17,7 @@ export const logo = `<a class="logo" href="/" aria-label="Wolfmaster K9 home">${
 // ---------- Header ----------
 function header(current) {
   const items = nav.map((n, i) => {
+    if (n.hot) return `<li class="nav__hot-item"><a class="nav__link nav__link--hot${current === n.href ? " is-current" : ""}" href="${n.href}"><span class="pulse" aria-hidden="true"></span>${esc(n.label)}</a></li>`;
     if (!n.items) return `<li><a class="nav__link${current === n.href ? " is-current" : ""}" href="${n.href}">${n.label}</a></li>`;
     const sub = n.items.map((s) => `<li><a href="${s.href}"${current === s.href ? ' aria-current="page"' : ""}>${s.label}</a></li>`).join("");
     return `<li class="has-sub"><button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="sub-${i}">${n.label}${chev}</button><ul class="nav__sub" id="sub-${i}">${sub}</ul></li>`;
@@ -36,7 +37,7 @@ function header(current) {
 }
 
 // ---------- Footer banner + contact + footer ----------
-export function contactForm(title = "Speak with the Wolfmaster team") {
+export function contactForm(title = "Speak with the Wolfmaster K9 team") {
   return `
 <section class="contact-block" id="contact">
   <div class="wrap contact-block__grid">
@@ -64,7 +65,7 @@ export function contactForm(title = "Speak with the Wolfmaster team") {
         <legend>I'm interested in</legend>
         <label><input type="radio" name="interest" value="A trained protection dog" checked> A trained protection dog</label>
         <label><input type="radio" name="interest" value="Training my own dog"> Training my own dog</label>
-        <label><input type="radio" name="interest" value="PSA sport or decoy work"> PSA sport or decoy work</label>
+        <label><input type="radio" name="interest" value="Dog sport or decoy work"> Dog sport or decoy work</label>
         <label><input type="radio" name="interest" value="Something else"> Something else</label>
       </fieldset>
       <label class="field"><span>Message</span><textarea name="message" rows="4"></textarea></label>
@@ -76,13 +77,14 @@ export function contactForm(title = "Speak with the Wolfmaster team") {
 }
 
 function footer() {
-  const cols = nav.filter((n) => n.items).map((n) => `<div><h4>${n.label}</h4><ul>${n.items.map((s) => `<li><a href="${s.href}">${s.label}</a></li>`).join("")}</ul></div>`).join("");
+  const hot = nav.filter((n) => n.hot).map((n) => `<li><a href="${n.href}">${esc(n.label)} Programs</a></li>`).join("");
+  const cols = nav.filter((n) => n.items).map((n) => `<div><h4>${n.label}</h4><ul>${n.label === "Client Service" ? hot : ""}${n.items.map((s) => `<li><a href="${s.href}">${s.label}</a></li>`).join("")}</ul></div>`).join("");
   return `
 <section class="banner">
   <img class="banner__img" src="${img("dayField")}" alt="" loading="lazy">
   <div class="banner__shade"></div>
   <div class="wrap banner__inner">
-    <h2 class="h1">Trained by Wolfmaster.<br>Trusted at home.</h2>
+    <h2 class="h1">Trained by Wolfmaster K9.<br>Trusted at home.</h2>
     <div class="btn-row">${btn("Available dogs", "/available-dogs/", { variant: "primary", arrowIcon: true })}${btn("Connect with us", "/contact/", { arrowIcon: true })}</div>
   </div>
 </section>
@@ -90,7 +92,7 @@ function footer() {
   <div class="wrap footer__grid">
     <div class="footer__brand">
       ${logo}
-      <p>Protection dogs, working dogs, training and coaching from the Wolfmaster K9 team, led by Rajender “Wolfmaster Bunty” Chauhan: professional dog trainer, champion dog handler, PSA coach and working-dog specialist. Training dogs since 2002.</p>
+      <p>Protection dogs, working dogs, training and coaching from the Wolfmaster K9 team, led by Rajender “Wolfmaster Bunty” Chauhan: professional dog trainer, champion dog handler and working-dog specialist. Training dogs since 2002.</p>
       <p class="footer__contact"><a href="${site.phoneHref}">${site.phone}</a><br><a href="mailto:${site.email}">${site.email}</a><br>${site.base}</p>
     </div>
     ${cols}
@@ -217,7 +219,7 @@ export function dogFilters() {
 }
 
 export function typeCards(list = protectionTypes) {
-  return `<div class="type-grid">${list.map((t) => `
+  return `<div class="type-grid${list.length === 4 ? " type-grid--four" : ""}">${list.map((t) => `
     <a class="type-card reveal" href="/protection-dogs/${t.slug}/">
       <img src="${img(t.image, "sm")}" alt="" loading="lazy">
       <div class="type-card__shade"></div>
@@ -226,13 +228,24 @@ export function typeCards(list = protectionTypes) {
     </a>`).join("")}</div>`;
 }
 
+export function testimonialGrid(list = testimonials) {
+  return `<div class="video-grid">${list.map((t) => {
+    const media = t.youtube
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(t.youtube)}" title="${t.caption}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+      : t.src
+        ? `<video controls preload="none" playsinline poster="${img(t.poster, "sm")}"><source src="${t.src}" type="video/mp4"></video>`
+        : `<img src="${img(t.poster, "sm")}" alt="" loading="lazy"><span class="video-card__soon">Video coming soon</span>`;
+    return `<figure class="video-card reveal"><div class="video-card__media">${media}</div><figcaption><h3 class="h3">${t.caption}</h3><p class="muted">${t.name}</p></figcaption></figure>`;
+  }).join("")}</div>`;
+}
+
 export function credentials() {
   const items = [
     ["Since 2002", "More than two decades of professional dog training, handling and canine sport."],
     ["Champion handler", "Champion dogs in India and multiple Best Handler awards in the show ring."],
     ["300+ trophies", "Rajender's red-nose American Staffordshire Terrier, a Master Class obedience competitor."],
-    ["PSA since 2016", "More than nine dogs prepared for PDC and two full PSA 1 titles."],
-    ["Jade · PSA 2", "The only Dutch Shepherd in Asia with a PSA 2 title, now working toward PSA 3."],
+    ["Working dogs", "Patrol, detection and protection-work training for companies, government-sector organisations and military personnel."],
+    ["Training professionals", "Trainers, handlers and decoys coached across India."],
   ];
   return `<div class="cred-track">${items.map(([t, d]) => `<div class="cred reveal"><h3 class="cred__title">${t}</h3><p>${d}</p></div>`).join("")}</div>`;
 }
